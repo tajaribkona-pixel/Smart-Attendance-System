@@ -38,8 +38,10 @@ except Exception:
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-UPLOAD_DIR = BASE_DIR / "uploads"
+# Vercel serverless deployments have a read-only filesystem except /tmp.
+RUNTIME_DIR = Path("/tmp/smart-attendance") if os.environ.get("VERCEL") else BASE_DIR
+DATA_DIR = RUNTIME_DIR / "data"
+UPLOAD_DIR = RUNTIME_DIR / "uploads"
 EMPLOYEE_PHOTOS = UPLOAD_DIR / "employees"
 for folder in (DATA_DIR, UPLOAD_DIR, EMPLOYEE_PHOTOS):
     folder.mkdir(parents=True, exist_ok=True)
